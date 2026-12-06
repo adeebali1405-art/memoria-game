@@ -1,0 +1,1872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<title>MEMORIA — Premium Memory Game BY M.ADEEB ALI SOFTWARE DEVELOPER</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #090d19;
+    --panel: #11192b;
+    --panel2: #172239;
+    --primary: #8b7cff;
+    --secondary: #40dfc0;
+    --text: #f4f5ff;
+    --muted: #8d99b5;
+    --border: rgba(255,255,255,.09);
+    --danger: #ff6685;
+    --gold: #ffc86b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 5%, rgba(111,90,255,.15), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(48,214,183,.08), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+.app {
+    width: min(1250px, 94%);
+    margin: auto;
+    padding: 25px 0 45px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 65px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: linear-gradient(135deg,#8876ff,#40d8c1);
+    box-shadow: 0 8px 30px #8171ff40;
+}
+
+.logo h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    background: #40dfc010;
+    border: 1px solid #40dfc028;
+    padding: 10px 15px;
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--secondary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--secondary);
+}
+
+.icon-btn {
+    height: 43px;
+    width: 43px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: white;
+    font-size: 18px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 38px;
+    animation: appear .7s ease;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(42px,7vw,72px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 17px;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#a99aff,#53e5c5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 275px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: linear-gradient(145deg,rgba(24,34,57,.95),rgba(14,22,39,.95));
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    padding: 23px;
+    box-shadow: 0 20px 60px #00000018;
+}
+
+.section-title {
+    font-family: 'Outfit',sans-serif;
+    font-size: 15px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title small {
+    color: var(--muted);
+    font-size: 10px;
+    font-family: 'DM Sans',sans-serif;
+}
+
+.option-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 20px 0 10px;
+    display: block;
+}
+
+.mode-option {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    color: white;
+    background: #ffffff04;
+    margin-bottom: 9px;
+    transition: .25s;
+}
+
+.mode-option:hover,
+.mode-option.active {
+    border-color: var(--primary);
+    background: #8b7cff15;
+    transform: translateY(-2px);
+}
+
+.mode-option strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.mode-option small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mode-emoji {
+    float: right;
+    font-size: 20px;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 7px;
+}
+
+.level-btn {
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #ffffff06;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.level-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 5px 15px #8b7cff55;
+}
+
+.level-btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.level-info {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 11px;
+}
+
+.player-select {
+    width: 100%;
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: white;
+    padding: 12px;
+    outline: none;
+}
+
+.player-select option {
+    background: var(--panel);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(110deg,#8d78ff,#5c68eb);
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 9px 24px #8171ff30;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #8171ff55;
+}
+
+.sidebar-reset {
+    margin-top: 11px;
+    background: #ffffff09;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    box-shadow: none;
+}
+
+/* GAME AREA */
+
+.game-main {
+    min-width: 0;
+}
+
+.game-top {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-family: 'Outfit',sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.stat-value small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.board-panel {
+    padding: 22px;
+    min-height: 420px;
+    position: relative;
+}
+
+.board-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.board-heading h3 {
+    font-family: 'Outfit',sans-serif;
+    font-size: 19px;
+}
+
+.board-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.live-indicator {
+    font-size: 10px;
+    color: var(--secondary);
+    background: #40dfc015;
+    border: 1px solid #40dfc030;
+    border-radius: 30px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.current-turn {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* CARD GRID */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 11px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.memory-card {
+    position: relative;
+    aspect-ratio: 1.2 / 1;
+    perspective: 900px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    min-width: 0;
+}
+
+.card-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.memory-card.flipped .card-inner,
+.memory-card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    border: 1px solid #ffffff13;
+}
+
+.card-back {
+    background:
+        radial-gradient(circle at 30% 20%,#8876ff25,transparent 50%),
+        linear-gradient(145deg,#202d4a,#141d32);
+    font-size: clamp(22px,3vw,32px);
+    color: #9e90ff;
+    transition: .3s;
+}
+
+.memory-card:hover:not(.flipped):not(.matched) .card-back {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0003;
+}
+
+.card-front {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg,#253453,#17243a);
+    font-size: clamp(26px,4vw,43px);
+    border: 1px solid #8b7cff60;
+    box-shadow: inset 0 0 25px #8b7cff12;
+}
+
+.memory-card.matched .card-front {
+    border-color: var(--secondary);
+    background: linear-gradient(145deg,#173d3b,#172c36);
+    box-shadow: 0 0 20px #40dfc022;
+}
+
+.memory-card.matched {
+    cursor: default;
+    animation: matchPulse .5s ease;
+}
+
+.card-back span {
+    font-family: 'Outfit',sans-serif;
+    font-weight: 900;
+}
+
+.board.grid-6 {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+}
+
+.board.grid-5 {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+}
+
+/* PROGRESS */
+
+.progress-section {
+    margin-top: 23px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #ffffff0d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,var(--primary),var(--secondary));
+    transition: width .4s ease;
+}
+
+/* BOTTOM */
+
+.bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.secondary-btn {
+    background: #ffffff0a;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 15px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #050914c9;
+    backdrop-filter: blur(12px);
+    display: none;
+    place-items: center;
+    padding: 20px;
+}
+
+.overlay.show {
+    display: grid;
+    animation: appear .3s ease;
+}
+
+.modal {
+    width: min(420px,100%);
+    text-align: center;
+    background: linear-gradient(145deg,#1c2945,#11192b);
+    border: 1px solid #ffffff18;
+    padding: 37px 28px;
+    border-radius: 25px;
+    box-shadow: 0 25px 100px #0008;
+    animation: modalIn .4s ease;
+}
+
+.modal-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.modal h2 {
+    font-family: 'Outfit',sans-serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.result-box {
+    background: #ffffff09;
+    border: 1px solid var(--border);
+    padding: 13px 5px;
+    border-radius: 12px;
+}
+
+.result-box strong {
+    display: block;
+    font-size: 19px;
+    font-family: 'Outfit',sans-serif;
+}
+
+.result-box small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    background: #263650;
+    color: white;
+    padding: 13px 21px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 20;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    color: #66718a;
+    font-size: 11px;
+}
+
+footer span {
+    color: var(--secondary);
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+@keyframes modalIn {
+    from {opacity:0;transform:translateY(20px) scale(.95)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes matchPulse {
+    50% {transform:scale(1.07)}
+}
+
+@media(max-width:850px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .sidebar .panel {
+        height: 100%;
+    }
+
+    header {
+        margin-bottom: 40px;
+    }
+}
+
+@media(max-width:560px) {
+    .app {
+        width: 94%;
+        padding-top: 16px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .status {
+        font-size: 9px;
+        padding: 9px;
+    }
+
+    .header-right {
+        gap: 6px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero {
+        margin-bottom: 25px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .game-top {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .board-panel {
+        padding: 14px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+
+    .board.grid-5,
+    .board.grid-6 {
+        gap: 5px;
+    }
+
+    .card-face {
+        border-radius: 10px;
+    }
+
+    .memory-card {
+        aspect-ratio: 1 / 1;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .bottom-row {
+        align-items: flex-start;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🧠</div>
+            <h2>MEM<span>ORIA</span></h2>
+        </div>
+
+        <div class="header-right">
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+            <button class="icon-btn" id="soundBtn" title="Toggle sound">🔊</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">THE ULTIMATE BRAIN CHALLENGE BY M.ADEEB ALI SOFTWARE DEVELOPER</div>
+        <h1>Train Your <span class="gradient">Memory.</span></h1>
+        <p>
+            Discover the power of your mind. Match every pair,
+            build your streak and unlock all 10 levels.
+        </p>
+    </section>
+
+    <main class="game-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <section class="panel">
+                <div class="section-title">
+                    Game Settings
+                    <small>CONFIGURATION</small>
+                </div>
+
+                <span class="option-label">SELECT GAME MODE</span>
+
+                <button class="mode-option active" data-mode="relaxed">
+                    <span class="mode-emoji">🌿</span>
+                    <strong>Relaxed Mode</strong>
+                    <small>Play at your own pace</small>
+                </button>
+
+                <button class="mode-option" data-mode="challenge">
+                    <span class="mode-emoji">⚡</span>
+                    <strong>Challenge Mode</strong>
+                    <small>Beat the clock and test yourself</small>
+                </button>
+
+                <span class="option-label">NUMBER OF PLAYERS</span>
+
+                <select class="player-select" id="playerCount">
+                    <option value="1">👤 Single Player</option>
+                    <option value="2">👥 Two Players</option>
+                </select>
+
+                <span class="option-label">SELECT LEVEL</span>
+
+                <div class="level-grid" id="levelGrid"></div>
+
+                <div class="level-info" id="levelInfo">
+                    Level 1 · 8 Cards · 4 Pairs
+                </div>
+
+                <button class="primary-btn" id="startBtn" style="margin-top:20px">
+                    ▶ START GAME
+                </button>
+
+                <button class="primary-btn sidebar-reset" id="resetBtn">
+                    ↻ RESTART GAME
+                </button>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    Your Statistics
+                    <small>PERSONAL RECORD</small>
+                </div>
+
+                <div class="stat-card" style="margin-bottom:10px">
+                    <div class="stat-label">HIGHEST LEVEL UNLOCKED</div>
+                    <div class="stat-value" id="bestLevel">01 <small>/ 10</small></div>
+                </div>
+
+                <div class="stat-card" style="margin-bottom:10px">
+                    <div class="stat-label">TOTAL MATCHES</div>
+                    <div class="stat-value" id="totalMatches">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">BEST STREAK</div>
+                    <div class="stat-value" id="bestStreak">0 🔥</div>
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- GAME AREA -->
+
+        <section class="game-main">
+
+            <div class="game-top">
+
+                <div class="stat-card">
+                    <div class="stat-label">LEVEL</div>
+                    <div class="stat-value" id="levelStat">01</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">MOVES</div>
+                    <div class="stat-value" id="movesStat">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">MATCHED</div>
+                    <div class="stat-value" id="matchedStat">0<small> / 4</small></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label" id="timeLabel">TIME</div>
+                    <div class="stat-value" id="timeStat">00:00</div>
+                </div>
+
+            </div>
+
+            <section class="panel board-panel">
+
+                <div class="board-heading">
+                    <div>
+                        <h3 id="boardTitle">Memory Arena</h3>
+                        <p id="boardSubtitle">Find all matching pairs to win.</p>
+                    </div>
+                    <div class="live-indicator">● LIVE GAME</div>
+                </div>
+
+                <div class="current-turn" id="currentTurn">
+                    👤 Player 1's Turn
+                </div>
+
+                <div class="board" id="board" aria-label="Memory card game board">
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>LEVEL PROGRESS</span>
+                        <span id="progressText">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="bottom-row">
+                    <div class="hint">
+                        💡 Flip two cards and find their matching pair.
+                        <br>
+                        Remember their positions!
+                    </div>
+
+                    <button class="secondary-btn" id="shuffleBtn">
+                        ↻ NEW GAME
+                    </button>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 <span>MEMORIA</span> — Think Smart. Play Better.</p>
+        <p style="margin-top:7px">Designed for curious minds ✦</p>
+    </footer>
+
+</div>
+
+<!-- RESULT MODAL -->
+
+<div class="overlay" id="overlay">
+    <div class="modal">
+        <div class="modal-icon" id="modalIcon">🏆</div>
+        <h2 id="modalTitle">Level Completed!</h2>
+        <p id="modalMessage">Amazing work! You matched every pair.</p>
+
+        <div class="result-stats">
+            <div class="result-box">
+                <strong id="resultMoves">0</strong>
+                <small>MOVES</small>
+            </div>
+            <div class="result-box">
+                <strong id="resultTime">00:00</strong>
+                <small>TIME</small>
+            </div>
+            <div class="result-box">
+                <strong id="resultAccuracy">100%</strong>
+                <small>ACCURACY</small>
+            </div>
+        </div>
+
+        <button class="primary-btn" id="nextBtn">NEXT LEVEL →</button>
+
+        <button class="secondary-btn" id="modalRestart"
+            style="width:100%;margin-top:10px">
+            PLAY AGAIN
+        </button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ======================================
+   MEMORIA - GAME CONFIGURATION
+====================================== */
+
+const CONFIG = {
+    levels: [
+        8, 8, 12, 12, 16,
+        16, 16, 20, 20, 20
+    ],
+
+    emojis: [
+        "🚀","🌈","🍕","🐼","🎮",
+        "🦁","🍉","⚽","🌻","🐸",
+        "🎧","🦋","🍩","🚗","🐳",
+        "🎯","🍓","🪐","🐱","🎸"
+    ],
+
+    challengeTime: 120
+};
+
+/* ======================================
+   DOM ELEMENTS
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+const board = $("board");
+const overlay = $("overlay");
+
+/* ======================================
+   GAME STATE
+====================================== */
+
+let state = {
+    level: 1,
+    mode: "relaxed",
+    players: 1,
+
+    cards: [],
+    firstCard: null,
+    secondCard: null,
+
+    moves: 0,
+    matches: 0,
+    streak: 0,
+
+    scores: [0, 0],
+    currentPlayer: 0,
+
+    locked: false,
+    started: false,
+    finished: false,
+
+    seconds: 0,
+    timer: null,
+    flipTimeout: null,
+
+    sound: true
+};
+
+/* ======================================
+   LOCAL STORAGE
+====================================== */
+
+const STORAGE_KEY = "memoria-premium-data";
+
+function getSavedData() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        ) || {};
+    } catch {
+        return {};
+    }
+}
+
+let saved = getSavedData();
+
+function saveData() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(saved)
+        );
+    } catch {
+        showToast("Progress could not be saved.");
+    }
+}
+
+function updateStatistics() {
+    $("bestLevel").innerHTML =
+        String(saved.bestLevel || 1).padStart(2,"0") +
+        " <small>/ 10</small>";
+
+    $("totalMatches").textContent =
+        saved.totalMatches || 0;
+
+    $("bestStreak").textContent =
+        (saved.bestStreak || 0) + " 🔥";
+}
+
+/* ======================================
+   SOUND ENGINE
+====================================== */
+
+let audioContext = null;
+
+function playSound(type) {
+    if (!state.sound) return;
+
+    try {
+        audioContext ??= new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const frequencies = {
+            flip: 400,
+            match: 700,
+            error: 180,
+            win: 900
+        };
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.type = "sine";
+        oscillator.frequency.value =
+            frequencies[type] || 400;
+
+        gain.gain.setValueAtTime(
+            0.09,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + 0.18
+        );
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.18);
+
+    } catch (error) {
+        console.warn("Audio unavailable:", error);
+    }
+}
+
+/* ======================================
+   TOAST NOTIFICATIONS
+====================================== */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = $("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+/* ======================================
+   LEVEL SYSTEM
+====================================== */
+
+function getUnlockedLevel() {
+    return Math.min(
+        10,
+        Math.max(1, saved.bestLevel || 1)
+    );
+}
+
+function renderLevels() {
+    const grid = $("levelGrid");
+
+    grid.innerHTML = "";
+
+    for (let i = 1; i <= 10; i++) {
+        const button = document.createElement("button");
+
+        button.className =
+            "level-btn" +
+            (i === state.level ? " active" : "");
+
+        button.textContent =
+            i > getUnlockedLevel() ? "🔒" : i;
+
+        button.disabled = i > getUnlockedLevel();
+
+        button.setAttribute(
+            "aria-label",
+            `Level ${i}${button.disabled ? ", locked" : ""}`
+        );
+
+        button.addEventListener("click", () => {
+            if (state.started) {
+                showToast("Restart or finish the current game first.");
+                return;
+            }
+
+            state.level = i;
+
+            renderLevels();
+            updateLevelInfo();
+            updateStats();
+        });
+
+        grid.appendChild(button);
+    }
+}
+
+function updateLevelInfo() {
+    const total = CONFIG.levels[state.level - 1];
+
+    $("levelInfo").textContent =
+        `Level ${state.level} · ${total} Cards · ${total / 2} Pairs`;
+}
+
+function updateStats() {
+    $("levelStat").textContent =
+        String(state.level).padStart(2,"0");
+
+    $("movesStat").textContent = state.moves;
+
+    const total = CONFIG.levels[state.level - 1] / 2;
+
+    $("matchedStat").innerHTML =
+        `${state.matches}<small> / ${total}</small>`;
+
+    const progress = Math.round(
+        state.matches / total * 100
+    );
+
+    $("progressFill").style.width = progress + "%";
+    $("progressText").textContent = progress + "%";
+
+    $("bestLevel").innerHTML =
+        String(getUnlockedLevel()).padStart(2,"0") +
+        " <small>/ 10</small>";
+}
+
+/* ======================================
+   TIME SYSTEM
+====================================== */
+
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+
+    return (
+        String(mins).padStart(2,"0") +
+        ":" +
+        String(secs).padStart(2,"0")
+    );
+}
+
+function updateTime() {
+    if (state.mode === "challenge") {
+        const remaining =
+            CONFIG.challengeTime - state.seconds;
+
+        $("timeStat").textContent =
+            formatTime(Math.max(0,remaining));
+
+        if (remaining <= 0) {
+            endGame(false);
+        }
+
+    } else {
+        $("timeStat").textContent =
+            formatTime(state.seconds);
+    }
+}
+
+function startTimer() {
+    clearInterval(state.timer);
+
+    state.timer = setInterval(() => {
+        if (!state.started || state.finished) return;
+
+        state.seconds++;
+
+        updateTime();
+
+    },1000);
+}
+
+function stopTimer() {
+    clearInterval(state.timer);
+    state.timer = null;
+}
+
+/* ======================================
+   CARD GENERATION
+====================================== */
+
+function shuffleArray(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i],result[j]] =
+        [result[j],result[i]];
+    }
+
+    return result;
+}
+
+function createCards() {
+    const total = CONFIG.levels[state.level - 1];
+    const pairCount = total / 2;
+
+    const selected = shuffleArray(CONFIG.emojis)
+        .slice(0,pairCount);
+
+    const duplicated = [...selected,...selected];
+
+    state.cards = shuffleArray(duplicated).map(
+        (emoji,index) => ({
+            id: index,
+            emoji,
+            matched: false,
+            flipped: false
+        })
+    );
+}
+
+/* ======================================
+   RENDER GAME BOARD
+====================================== */
+
+function renderBoard() {
+    board.innerHTML = "";
+
+    const total = state.cards.length;
+
+    board.className = "board";
+
+    if (total === 12 || total === 20) {
+        board.classList.add("grid-5");
+    }
+
+    if (total === 16) {
+        board.classList.add("grid-4");
+    }
+
+    if (total === 20) {
+        board.classList.add("grid-5");
+    }
+
+    state.cards.forEach(card => {
+
+        const button = document.createElement("button");
+
+        button.className = "memory-card";
+
+        button.setAttribute(
+            "aria-label",
+            "Hidden memory card"
+        );
+
+        button.innerHTML = `
+            <div class="card-inner">
+                <div class="card-face card-back">
+                    <span>✦</span>
+                </div>
+
+                <div class="card-face card-front">
+                    ${card.emoji}
+                </div>
+            </div>
+        `;
+
+        button.addEventListener("click",() => {
+            flipCard(card.id,button);
+        });
+
+        card.element = button;
+
+        board.appendChild(button);
+    });
+}
+
+/* ======================================
+   START GAME
+====================================== */
+
+function startGame() {
+    stopTimer();
+
+    clearTimeout(state.flipTimeout);
+
+    state.mode =
+        document.querySelector(".mode-option.active")
+            .dataset.mode;
+
+    state.players =
+        Number($("playerCount").value);
+
+    state.moves = 0;
+    state.matches = 0;
+    state.streak = 0;
+
+    state.scores = [0,0];
+    state.currentPlayer = 0;
+
+    state.firstCard = null;
+    state.secondCard = null;
+
+    state.locked = false;
+    state.started = true;
+    state.finished = false;
+
+    state.seconds = 0;
+
+    createCards();
+    renderBoard();
+
+    $("boardTitle").textContent =
+        state.mode === "challenge"
+            ? "⚡ Challenge Arena"
+            : "🌿 Relaxed Arena";
+
+    $("boardSubtitle").textContent =
+        state.mode === "challenge"
+            ? "Find all pairs before time runs out!"
+            : "Take your time and enjoy the game.";
+
+    $("timeLabel").textContent =
+        state.mode === "challenge"
+            ? "TIME LEFT"
+            : "TIME";
+
+    $("currentTurn").style.display =
+        state.players === 2 ? "flex" : "none";
+
+    updateTurn();
+    updateStats();
+    updateTime();
+
+    startTimer();
+
+    overlay.classList.remove("show");
+
+    showToast(
+        `Level ${state.level} started! Good luck.`
+    );
+}
+
+/* ======================================
+   FLIP CARD LOGIC
+====================================== */
+
+function flipCard(id,element) {
+
+    if (
+        !state.started ||
+        state.finished ||
+        state.locked
+    ) return;
+
+    const card = state.cards[id];
+
+    if (
+        card.flipped ||
+        card.matched
+    ) return;
+
+    card.flipped = true;
+
+    element.classList.add("flipped");
+    element.setAttribute(
+        "aria-label",
+        "Revealed memory card"
+    );
+
+    playSound("flip");
+
+    if (!state.firstCard) {
+        state.firstCard = card;
+        return;
+    }
+
+    state.secondCard = card;
+
+    state.moves++;
+
+    $("movesStat").textContent = state.moves;
+
+    state.locked = true;
+
+    if (
+        state.firstCard.emoji ===
+        state.secondCard.emoji
+    ) {
+        handleMatch();
+
+    } else {
+        handleMismatch();
+    }
+}
+
+/* ======================================
+   MATCH DETECTION
+====================================== */
+
+function handleMatch() {
+
+    state.firstCard.matched = true;
+    state.secondCard.matched = true;
+
+    state.matches++;
+    state.streak++;
+
+    const player = state.currentPlayer;
+
+    state.scores[player]++;
+
+    const currentStreak = state.streak;
+
+    saved.totalMatches =
+        (saved.totalMatches || 0) + 1;
+
+    saved.bestStreak = Math.max(
+        saved.bestStreak || 0,
+        currentStreak
+    );
+
+    saveData();
+    updateStatistics();
+
+    state.firstCard.element.classList.add("matched");
+    state.secondCard.element.classList.add("matched");
+
+    state.firstCard.element.disabled = true;
+    state.secondCard.element.disabled = true;
+
+    state.firstCard = null;
+    state.secondCard = null;
+
+    state.locked = false;
+
+    playSound("match");
+
+    updateStats();
+    updateTurn();
+
+    if (currentStreak >= 3) {
+        showToast(`🔥 ${currentStreak} MATCH STREAK!`);
+    } else {
+        showToast("✨ Perfect Match!");
+    }
+
+    const total =
+        CONFIG.levels[state.level - 1] / 2;
+
+    if (state.matches === total) {
+        setTimeout(() => {
+            endGame(true);
+        },650);
+    }
+}
+
+/* ======================================
+   MISMATCH DETECTION
+====================================== */
+
+function handleMismatch() {
+
+    state.streak = 0;
+
+    playSound("error");
+
+    state.flipTimeout = setTimeout(() => {
+
+        if (state.finished) return;
+
+        state.firstCard.flipped = false;
+        state.secondCard.flipped = false;
+
+        state.firstCard.element.classList.remove("flipped");
+        state.secondCard.element.classList.remove("flipped");
+
+        state.firstCard.element.setAttribute(
+            "aria-label",
+            "Hidden memory card"
+        );
+
+        state.secondCard.element.setAttribute(
+            "aria-label",
+            "Hidden memory card"
+        );
+
+        state.firstCard = null;
+        state.secondCard = null;
+
+        state.locked = false;
+
+        if (state.players === 2) {
+            state.currentPlayer =
+                state.currentPlayer === 0 ? 1 : 0;
+
+            updateTurn();
+        }
+
+    },850);
+}
+
+/* ======================================
+   PLAYER TURN SYSTEM
+====================================== */
+
+function updateTurn() {
+    if (state.players !== 2) return;
+
+    const player =
+        state.currentPlayer + 1;
+
+    const score1 = state.scores[0];
+    const score2 = state.scores[1];
+
+    $("currentTurn").textContent =
+        `👤 Player ${player}'s Turn  |  P1: ${score1}  ·  P2: ${score2}`;
+}
+
+/* ======================================
+   END GAME
+====================================== */
+
+function endGame(won) {
+
+    if (state.finished) return;
+
+    state.finished = true;
+    state.started = false;
+    state.locked = true;
+
+    stopTimer();
+
+    clearTimeout(state.flipTimeout);
+
+    const totalMoves = state.moves;
+
+    const accuracy = totalMoves
+        ? Math.round(state.matches / totalMoves * 100)
+        : 0;
+
+    const elapsed = state.seconds;
+
+    $("resultMoves").textContent = totalMoves;
+
+    $("resultTime").textContent =
+        formatTime(elapsed);
+
+    $("resultAccuracy").textContent =
+        accuracy + "%";
+
+    if (won) {
+
+        playSound("win");
+
+        const oldBest = getUnlockedLevel();
+
+        saved.bestLevel = Math.max(
+            oldBest,
+            Math.min(10,state.level + 1)
+        );
+
+        saveData();
+        updateStatistics();
+
+        if (state.players === 2) {
+            const [p1,p2] = state.scores;
+
+            $("modalIcon").textContent =
+                p1 === p2 ? "🤝" : "🏆";
+
+            $("modalTitle").textContent =
+                p1 === p2
+                    ? "It's a Draw!"
+                    : `Player ${p1 > p2 ? 1 : 2} Wins!`;
+
+            $("modalMessage").textContent =
+                `Player 1: ${p1} matches · Player 2: ${p2} matches.`;
+
+        } else {
+            $("modalIcon").textContent = "🏆";
+            $("modalTitle").textContent =
+                state.level === 10
+                    ? "LEGENDARY!"
+                    : "LEVEL COMPLETED!";
+
+            $("modalMessage").textContent =
+                state.level === 10
+                    ? "Incredible! You conquered all 10 levels!"
+                    : "Excellent memory! Your next challenge awaits.";
+        }
+
+        $("nextBtn").style.display =
+            state.level < 10 ? "block" : "none";
+
+        $("nextBtn").textContent =
+            "NEXT LEVEL →";
+
+    } else {
+
+        $("modalIcon").textContent = "⏰";
+        $("modalTitle").textContent = "TIME'S UP!";
+
+        $("modalMessage").textContent =
+            `You found ${state.matches} pairs. Keep practicing and try again!`;
+
+        $("nextBtn").style.display = "none";
+    }
+
+    $("modalRestart").textContent =
+        "↻ PLAY AGAIN";
+
+    overlay.classList.add("show");
+
+    renderLevels();
+    updateStats();
+}
+
+/* ======================================
+   NEXT LEVEL
+====================================== */
+
+function nextLevel() {
+
+    if (state.level >= 10) return;
+
+    state.level++;
+
+    renderLevels();
+    updateLevelInfo();
+
+    startGame();
+}
+
+/* ======================================
+   EVENT LISTENERS
+====================================== */
+
+// Mode selection
+
+document.querySelectorAll(".mode-option").forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        if (state.started) {
+            showToast("Restart the game to change mode.");
+            return;
+        }
+
+        document.querySelectorAll(".mode-option")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        updateLevelInfo();
+    });
+});
+
+// Start
+
+$("startBtn").addEventListener("click",startGame);
+
+// Restart
+
+$("resetBtn").addEventListener("click",() => {
+    startGame();
+});
+
+$("shuffleBtn").addEventListener("click",() => {
+    startGame();
+});
+
+$("modalRestart").addEventListener("click",() => {
+    startGame();
+});
+
+// Next level
+
+$("nextBtn").addEventListener("click",nextLevel);
+
+// Sound
+
+$("soundBtn").addEventListener("click",() => {
+
+    state.sound = !state.sound;
+
+    $("soundBtn").textContent =
+        state.sound ? "🔊" : "🔇";
+
+    showToast(
+        state.sound
+            ? "Sound enabled"
+            : "Sound muted"
+    );
+
+    if (state.sound) playSound("flip");
+});
+
+// Close modal when clicking outside
+
+overlay.addEventListener("click",event => {
+
+    if (event.target === overlay) {
+        showToast("Choose Play Again or Next Level.");
+    }
+});
+
+// Prevent accidental navigation while playing
+// The browser handles page visibility without resetting progress.
+
+document.addEventListener("visibilitychange",() => {
+    if (document.hidden && state.started) {
+        showToast("Game paused visually while you are away.");
+    }
+});
+
+/* ======================================
+   INITIALIZATION
+====================================== */
+
+function initializeGame() {
+
+    state.level = getUnlockedLevel();
+
+    renderLevels();
+    updateLevelInfo();
+    updateStatistics();
+
+    // Prepare a board without starting the timer.
+
+    createCards();
+    renderBoard();
+
+    $("boardTitle").textContent = "Memory Arena";
+
+    $("boardSubtitle").textContent =
+        "Press Start Game to begin your adventure.";
+
+    $("timeLabel").textContent = "TIME";
+
+    $("timeStat").textContent = "00:00";
+
+    updateStats();
+
+}
+
+initializeGame();
+
+</script>
+
+</body>
+</html>
